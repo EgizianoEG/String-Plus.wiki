@@ -1,0 +1,99 @@
+++++
+<div class="Header" align="center"><h1>The Main Module Documentation</h1></div>
+<div class="Description" align="center">
+    <p>
+        The Main Module, also referred to as the Root Module, contains most of the functions in the library.
+    </p>
+</div>
+<br/>
+++++
+
+== *Variables:*
+
+=== *MockupStringLibrary* (boolean):
+
+*Default Value:* `false` +
+ +
+The MockupStringLibrary boolean determines whether or not to include
+the standard string library functions as mockups in the StringPlus
+library. This can be useful if you want to use the StringPlus library as
+your main string manipulation library, but still want access to the
+functions provided by the standard string library. +
+
+By default, the MockupStringLibrary boolean is set to false, meaning
+that the standard string library functions are not included as mockups
+in the StringPlus library. If you set the boolean to true, the standard
+string library functions will be included in the library and will behave
+similarly to their counterparts in the standard string library. +
+
+NOTE: Using the mockup functions in the StringPlus library may have
+performance implications, as they are implemented as wrappers around the
+corresponding functions in the standard string library. It is
+recommended to only enable the mockup functions if you need to use them
+in your code.
+
+++++
+<br/>
+++++
+
+=== FunctionNamesCase (string):
+
+*Default Value:* `"PascalCase"` +
+*Possible Values:* `"PascalCase"`, `"LowerCase"`, `"CamelCase"`,
+`"SnakeCase"` +
+ +
+The FunctionNamesCase variable allows you to change the naming style
+of the functions in the StringPlus library. +
+By default, the functions are named in PascalCase style (e.g.
+"TransformString"), but the FunctionNamesCase variable does allow to
+change the naming style to camelCase (e.g. "transformString"),
+snake_case (e.g. "transform_string"), or lower (e.g.
+"transformstring"). +
+ +
+To change the naming style of the functions, simply set the
+FunctionNamesCase variable to one of the possible values listed above.
+The new naming style will be applied to all functions in the StringPlus
+library, including both the main functions and the mockup functions (if
+enabled). +
+
+NOTE: Changing the FunctionNamesCase variable will not affect the
+behavior of the functions. It will only change their names, so developers
+should be careful not to confuse the functions with their previous names
+when using the new naming style.
+
+++++
+<br/>
+++++
+
+=== IncludeSubLibraryFunctions (boolean):
+
+*Default Value:* `true` +
+ +
+The IncludeSubLibraryFunctions variable determines whether to include the functions from the sub-modules of the StringPlus library directly in the main module. When set to true, the functions from the sub-modules will be included in the main module and can be called directly, just like any other function in the module. +
+ +
+By default, the IncludeSubLibraryFunctions variable is set to true, meaning that the functions from the sub-modules are included directly in the main module. If you set the variable to false, the functions from the sub-modules will still be available in the main module, but they will be accessed as tables rather than functions (if they were already tables). +
+
+NOTE: Enabling or disabling the inclusion of the sub-module functions will not affect the behavior of the functions. It will only change the way they are accessed.
+
+++++
+<br/>
+++++
+
+=== SolveIncorrectIndexing (boolean):
+
+*Default Value:* `false` +
+ +
+The SolveIncorrectIndexing variable determines whether the StringPlus library should attempt to solve incorrect indexing when accessing functions in the library. This can be useful if the developer has changed the naming style of the functions using the FunctionNamesCase variable (e.g. from PascalCase to camelCase) and wants to ensure that the functions can still be accessed correctly. +
+ +
+By default, the SolveIncorrectIndexing variable is set to false, meaning that the library will not attempt to solve incorrect indexing when accessing functions. If you set the variable to true, the library will attempt to solve incorrect indexing and will return functions that match the specified name, regardless of the naming style set by the FunctionNamesCase variable. +
+
+NOTE: Enabling the SolveIncorrectIndexing variable may have performance implications, as it requires the library to perform additional processing when accessing functions. It is recommended to only enable the SolveIncorrectIndexing function if you need to use it in your code.
+
+++++
+<br/>
+<br/>
+++++
+
+== *Functions:*
+
+<inprogress..>
