@@ -1,5 +1,5 @@
 ++++
-<div class="Header" align="center"><h1>The Main Module Documentation</h1></div>
+<div class="Header" align="center"><h1>The Main Module</h1></div>
 <div class="Description" align="center">
     <p>
         The Main Module, also referred to as the Root Module, contains most of the functions in the library.
@@ -8,9 +8,9 @@
 <br/>
 ++++
 
-== *Variables:*
+== Module Variables:
 
-=== *MockupStringLibrary* (boolean):
+=== MockupStringLibrary (boolean):
 
 *Default Value:* `false` +
  +
@@ -94,6 +94,378 @@ NOTE: Enabling the SolveIncorrectIndexing variable may have performance implicat
 <br/>
 ++++
 
-== *Functions:*
+== Module Functions:
 
-<inprogress..>
+=== Escape (Str: string) -> string
+
+*Purpose:* Escapes any special (magic) characters in a string by adding a percent sign `%` before them.
+
+.*Parameters:*
+- `Str`: The string to be escaped.
+
+.*Retruns:*
+- `string`: The escaped string.
+
+*Code Example:*
+```lua
+local Escaped_1 = StringPlus.Escape("Hello + World")
+local Escaped_2 = StringPlus.Escape("Those are escaped brackets: ()")
+
+print(Escaped_1)    -- Output: "Hello %+ World"
+print(Escaped_2)    -- Output: "Those are escaped brackets: %(%)"
+```
+
+++++
+<br/>
+++++
+
+=== EqualsIgnoreCase (Str_1: string, Str_2: string) -> boolean
+
+*Purpose:* Compares two strings and returns `true` if they are equal, ignoring the case of the characters in the strings.
+
+.*Parameters:*
+- `Str_1`: The first string to be compared.
+- `Str_2`: The second string to be compared.
+
+.*Retruns:*
+- `boolean`: `true` if the strings are equal, ignoring the case of the characters; `false` otherwise.
+
+*Code Example:*
+```lua
+local Equal_1 = StringPlus.EqualsIgnoreCase("Hello", "hello")
+local Equal_2 = StringPlus.EqualsIgnoreCase("Hello", "hellooo")
+print(Equal_1)    -- Output: true
+print(Equal_2)    -- Output: false
+```
+
+++++
+<br/>
+++++
+
+=== RemoveVowels (Str: string, Replacement: string?) -> string
+
+*Purpose:* Removes all vowels from a string and replaces them with a specified replacement string, if provided.
+
+.*Parameters:*
+- `Str`: The input string from which to remove the vowels.
+
+.*Retruns:*
+- `string`: The input string with all vowels removed and replaced, if specified.
+
+*Code Example:*
+```lua
+local NoVowels = StringPlus.RemoveVowels("Hello, World!")
+print(NoVowels)  -- Output: "Hll, Wrld!"
+
+local NoVowels = StringPlus.RemoveVowels("Hello, World!", "-")
+print(NoVowels)  -- Output: "H-ll-, W-rld!"
+```
+
+++++
+<br/>
+++++
+
+=== RemoveConsonants (Str: string, Replacement: string?) -> string
+
+*Purpose:* Removes all consonants from a string and replaces them with a specified replacement string, if provided.
+
+.*Parameters:*
+- `Str`: The input string from which to remove the consonants.
+- `Replacement` (Optional): The replacement string to use in place of the removed consonants. If not provided, the consonants are simply removed without being replaced.
+
+.*Retruns:*
+- `string`: The input string with all consonants removed and replaced, if specified.
+
+*Code Example:*
+```lua
+local NoConsonants = StringPlus.RemoveConsonants("Hello, World!")
+print(NoConsonants)  -- Output: "eo, o!"
+
+local NoConsonants = StringPlus.RemoveConsonants("Hello, World!", "-")
+print(NoConsonants)  -- Output: "-e--o, -o---!"
+```
+
+++++
+<br/>
+++++
+
+=== RemovePunctuation (Str: string, Replacement: string?) -> string
+
+*Purpose:* Removes all punctuation from a string and replaces them with a specified replacement string, if provided.
+
+.*Parameters:*
+- `Str`: The input string from which to remove the punctuation.
+- `Replacement` (Optional): The replacement string to use in place of the removed punctuation. If not provided, the punctuation is simply removed without being replaced.
+
+.*Retruns:*
+- `string`: The input string with all punctuation removed and replaced, if specified.
+
+*Code Example:*
+```lua
+local NoPunctuation = StringPlus.RemovePunctuation("Hello, World!")
+print(NoPunctuation)  -- Output: "Hello World"
+
+local NoPunctuation = StringPlus.RemovePunctuation("Hello, World!", "-")
+print(NoPunctuation)  -- Output: "Hello- World-"
+```
+
+++++
+<br/>
+++++
+
+=== RemoveExtraSpaces (Str: string) -> string
+
+*Purpose:* Removes all leading, trailing, and extra spaces from a given string.
+
+.*Parameters:*
+- `Str`: The string from which to remove extra spaces.
+
+.*Retruns:*
+- `string`: A string with all leading, trailing, and extra spaces removed.
+
+*Code Example:*
+```lua
+local Str = "   This string   has extra   spaces   "
+local NewStr = StringPlus.RemoveExtraSpaces(Str)
+print(NewStr)  -- Output: "This string has extra spaces"
+```
+
+++++
+<br/>
+++++
+
+=== MatchIgnoreCase (Str: string, Pattern: string, Init: number?) -> string?
+
+*Purpose:* Searches for a pattern within a string and returns the first occurrence of the pattern, ignoring the case of the characters in the string and pattern.
+
+.*Parameters:*
+- `Str`: The string to be searched.
+- `Pattern`: The pattern to be searched for.
+- `Init` (Optional): The starting index for the search.
+
+.*Retruns:*
+- `string`: A string containing the first occurrence of the pattern within the string, or `nil` if the pattern is not found.
+
+*Code Example:*
+```lua
+local Match = StringPlus.MatchIgnoreCase("Hello, World!", "WORLD")
+print(Match)    -- Output: "World"
+```
+
+++++
+<br/>
+++++
+
+=== Truncate (Str: string, Length: number, OmissionSuffix: string?) -> string
+
+*Purpose:* Truncates the given string to the specified length and adds an optional omission suffix if specified. If the string is already shorter than the Length, the original Str is returned.
+
+.*Parameters:*
+- `Str`: The string to be truncated.
+- `Length`: The maximum length of the string or the minimum length to truncate it.
+- `OmissionSuffix` (Optional): The string to be added to the end of the truncated string. Default is "...".
+
+.*Retruns:*
+- `string`: The truncated string.
+
+*Code Example:*
+```lua
+local Truncated = StringPlus.Truncate("Hello World", 5)
+print(Truncated)  -- Output: "Hello..."
+
+local Truncated = StringPlus.Truncate("Hello World", 5, "!!!")
+print(Truncated)  -- Output: "Hello!!!"
+
+local Truncated = StringPlus.Truncate("Hello", 5)
+print(Truncated)  -- Output: "Hello"
+```
+
+++++
+<br/>
+++++
+
+=== SwapCase (Str: string) -> string
+
+*Purpose:* Swaps the case of all the letters in the given string.
+
+.*Parameters:*
+`Str`: The string to be modified.
+
+.*Retruns:*
+- `string`: A new string with the case of all the letters swapped.
+
+*Code Example:*
+```lua
+local Swapped = StringPlus.SwapCase("Hello World")
+print(Swapped) -- Output: "hELLO wORLD"
+
+local Swapped = StringPlus.SwapCase("tHis Is A TeSt")
+print(Swapped) -- Output: "ThIs iS a tEsT"
+```
+
+++++
+<br/>
+++++
+
+=== Strip (Str: string, Characters: string?) -> string
+
+*Purpose:* Removes leading and trailing characters from a string.
+
+.*Parameters:*
+- `Str`: The string to be stripped.
+- `Characters` (optional): A string of characters to be stripped from the start and end of the string. If not provided, default is to strip white-space characters which is equivalent to ( \t\n\v\f\r).
+
+.*Retruns:*
+- `string`: A new string with leading and trailing characters removed.
+
+*Code Example:*
+```lua
+local StrippedString = StringPlus.Strip("  hello  ", " ")
+print(StrippedString)  -- Output: "hello"
+
+local StrippedString = StringPlus.Strip("!+!+!he!llo!!", "!+-")
+print(StrippedString)  -- Output: "he!llo"
+```
+
+++++
+<br/>
+++++
+
+=== RStrip (Str: string, Characters: string?) -> string
+
+*Purpose:* Removes the specified characters from the end of the string. If no characters are specified, the function will remove white-space characters which is equivalent to ( \t\n\v\f\r).
+
+.*Parameters:*
+- `Str`: The input string.
+- `Characters` (optional): A string containing the characters to be removed. If not specified, the function will remove white-space characters.
+
+.*Retruns:*
+- `string`: A string with the specified characters removed from the end.
+
+*Code Example:*
+```lua
+local Str = "Hello World \n"
+local StrippedStr = StringPlus.RStrip(Str, "\n")
+print(StrippedStr)  -- Output: "Hello World "
+
+local Str = "Hello World!!!"
+local StrippedStr = StringPlus.RStrip(Str, "!")
+print(StrippedStr)  -- Output: "Hello World"
+```
+
+++++
+<br/>
+++++
+
+=== LStrip (Str: string, Characters: string?) -> string
+
+*Purpose:* Removes leading characters from a given string. The characters to be removed can be specified as an optional parameter. If no characters are specified, the function will remove leading white-space characters (spaces, tabs, newlines, etc.) by default.
+
+.*Parameters:*
+- `Str`: The input string to be modified.
+- `Characters` (optional): The characters to be removed from the beginning of the string. If no characters are specified, the function will remove leading white-space characters by default.
+
+.*Retruns:*
+- `string`: The modified string with the leading characters removed.
+
+*Code Example:*
+```lua
+local Str = "   Hello World"
+local Stripped = StringPlus.LStrip(Str)
+print(Stripped)  -- Output: "Hello World"
+
+local Str = "123456Hello World"
+local Stripped = StringPlus.LStrip(Str, "%d")
+print(Stripped)  -- Output: "Hello World"
+
+local Str = "\t  Hello World"
+local Stripped = StringPlus.LStrip(Str, " ")
+print(Stripped)  -- Output: "\t  Hello World"
+```
+
+++++
+<br/>
+++++
+
+=== Center (Str: string, Length: number, FillChar: string?) -> string
+
+*Purpose:* Takes a string as input and centers it within a specified length, using a fill character to fill in the remaining spaces. The fill character is optional and defaults to a space if not provided. +
+
+This function behaves similarly to the Python `str.center` method.
+
+.*Parameters:*
+- `Str`: The string to be centered.
+- `Length`: The desired length of the resulting string.
+- `FillChar` (optional): The character to use to fill in the remaining spaces. Defaults to a space if not provided.
+
+.*Retruns:*
+- `string`: The input string centered within the specified length, using the fill character to fill in the remaining spaces.
+
+*Code Example:*
+```lua
+local Centered = StringPlus.Center("Hello", 10)
+print(Centered)  -- Output: "  Hello   "
+
+local Centered = StringPlus.Center("Hello", 9, "+")
+print(Centered)  -- Output: "++Hello++"
+```
+
+++++
+<br/>
+++++
+
+=== RJust (Str: string, Length: number, FillChar: string?) -> string
+
+*Purpose:* Tight-justifies the given string by padding it with the specified filling character up to the given length. If the length of the given string is already equal to or greater than the given length, the original string is returned without padding. +
+
+This function behaves similarly to the `str.rjust` method in Python.
+
+.*Parameters:*
+- `Str`: The string to be right-justified.
+- `Length`: The desired length of the returned string.
+- `FillChar` (Optional): The character to be used for padding. Defaults to a space character if not specified.
+
+.*Retruns:*
+- `string`: The modified string of the original aligned to the right, padded with the specified fill character (or a space character by default).
+
+*Code Example:*
+```lua
+local Str = "Hello"
+local JustifiedString = StringPlus.RJust(Str, 10)
+print(JustifiedString)  -- Output: "Hello     "
+
+local Str = "Hello"
+local JustifiedString = StringPlus.RJust(Str, 10, "*")
+print(JustifiedString)  -- Output: "Hello*****"
+
+local Str = "Hello"
+local JustifiedString = StringPlus.RJust(Str, 4)
+print(JustifiedString)  -- Output: "Hello"
+```
+
+++++
+<br/>
+++++
+
+=== LJust (Str: string, Length: number, FillChar: string?) -> string
+
+*Purpose:* Aligns the given string to the left by padding it with the given fill character until it reaches the desired length. If the length of the string is already equal to or greater than the provided length, the original string is returned as is. +
+
+This function behaves similarly to the `str.ljust` method in Python.
+
+.*Parameters:*
+- `Str`: The string to be left-aligned.
+- `Length`: The desired length of the left-aligned string.
+- `FillChar` (Optional): The character to use for padding. Defaults to a space character.
+
+.*Retruns:*
+- `string`: The left-aligned string with the desired length.
+
+*Code Example:*
+```lua
+local JustifiedString = StringPlus.LJust("Hello", 10)
+print(JustifiedString)  -- Output: "     Hello"
+
+local JustifiedString = StringPlus.LJust("Hello", 10, "*")
+print(JustifiedString)  -- Output: "*****Hello"
+```
