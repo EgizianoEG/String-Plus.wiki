@@ -527,8 +527,9 @@ local OriginalStr = "AB"
 local TranslatedStr = StringPlus.Translate(OriginalStr, MappingTable)
 print(TranslatedStr)    -- Output: "ab"
 
+local MappingTable = {[72] = 104, [87] = 119}
 local OriginalStr = "Hello World!"
-local TranslatedStr = StringPlus.Translate(OriginalStr, {[72] = 104, [87] = 119})
+local TranslatedStr = StringPlus.Translate(OriginalStr, MappingTable)
 print(TranslatedStr)    -- Output: "hello world!"
 ```
 
@@ -627,7 +628,7 @@ print(Result)   -- Output: true
 
 === Contains(Str: string, SubStrings: (string | {string})) -> boolean
 
-*Purpose:* This function returns a boolean value indicating whether the given string contains any of the specified SubStrings. If the SubStrings parameter is a string, then the function will return true if the substring is found within the Str. If SubStrings is an array of strings, then the function will return true if any of the strings in the table are found within the Str. +
+*Purpose:* This function returns a boolean value indicating whether the given string contains any of the specified SubStrings. If the SubStrings parameter is a string, then the function will return `true` if the substring is found within the Str. If SubStrings is an array of strings, then the function will return `true` if any of the strings in the table are found within the Str. +
 
 .*Parameters:*
 - `Str`: The string to search in.
