@@ -108,11 +108,11 @@ NOTE: Enabling the SolveIncorrectIndexing variable may have performance implicat
 
 *Code Example:*
 ```lua
-local Escaped_1 = StringPlus.Escape("Hello + World")
-local Escaped_2 = StringPlus.Escape("Those are escaped brackets: ()")
+local Escaped = StringPlus.Escape("Hello + World")
+print(Escaped)    -- Output: "Hello %+ World"
 
-print(Escaped_1)    -- Output: "Hello %+ World"
-print(Escaped_2)    -- Output: "Those are escaped brackets: %(%)"
+local Escaped = StringPlus.Escape("Those are escaped brackets: ()")
+print(Escaped)    -- Output: "Those are escaped brackets: %(%)"
 ```
 
 ++++
@@ -132,10 +132,11 @@ print(Escaped_2)    -- Output: "Those are escaped brackets: %(%)"
 
 *Code Example:*
 ```lua
-local Equal_1 = StringPlus.EqualsIgnoreCase("Hello", "hello")
-local Equal_2 = StringPlus.EqualsIgnoreCase("Hello", "hellooo")
+local Equal = StringPlus.EqualsIgnoreCase("Hello", "hello")
 print(Equal_1)    -- Output: true
-print(Equal_2)    -- Output: false
+
+local Equal = StringPlus.EqualsIgnoreCase("Hello", "hellooo")
+print(Equal)    -- Output: false
 ```
 
 ++++
@@ -263,7 +264,7 @@ print(Match)    -- Output: "World"
 .*Parameters:*
 - `Str`: The string to be truncated.
 - `Length`: The maximum length of the string or the minimum length to truncate it.
-- `OmissionSuffix` (Optional): The string to be added to the end of the truncated string. Default is "...".
+- `OmissionSuffix` (Optional): The string to be added to the end of the truncated string. Default is `"..."`.
 
 .*Retruns:*
 - `string`: The truncated string.
@@ -371,16 +372,16 @@ print(StrippedStr)  -- Output: "Hello World"
 *Code Example:*
 ```lua
 local Str = "   Hello World"
-local Stripped = StringPlus.LStrip(Str)
-print(Stripped)  -- Output: "Hello World"
+local StrippedStr = StringPlus.LStrip(Str)
+print(StrippedStr)  -- Output: "Hello World"
 
 local Str = "123456Hello World"
-local Stripped = StringPlus.LStrip(Str, "%d")
-print(Stripped)  -- Output: "Hello World"
+local StrippedStr = StringPlus.LStrip(Str, "%d")
+print(StrippedStr)  -- Output: "Hello World"
 
 local Str = "\t  Hello World"
-local Stripped = StringPlus.LStrip(Str, " ")
-print(Stripped)  -- Output: "\t  Hello World"
+local StrippedStr = StringPlus.LStrip(Str, " ")
+print(StrippedStr)  -- Output: "\t  Hello World"
 ```
 
 ++++
@@ -468,4 +469,184 @@ print(JustifiedString)  -- Output: "     Hello"
 
 local JustifiedString = StringPlus.LJust("Hello", 10, "*")
 print(JustifiedString)  -- Output: "*****Hello"
+```
+
+++++
+<br/>
+++++
+
+=== ExpandTabs(Str: string, TabSize: number?) -> string
+
+*Purpose:* Expands all tab characters in the given string to the specified number of spaces, as defined by the optional +`TabSize`+ parameter. If +`TabSize`+ is not provided, it defaults to 4 spaces. +
+
+This function behaves similarly to the `str.expandtabs` method in Python.
+
+.*Parameters:*
+- `Str`: The string in which to expand all tab characters.
+- `TabSize` (Optional): The number of spaces to use to replace each tab character. If not provided, defaults to 4 spaces.
+
+.*Retruns:*
+- `string`: A string with all tab characters expanded to the specified number of spaces.
+
+*Code Example:*
+```lua
+local Str = "Hello\tWorld"
+local Expanded = StringPlus.ExpandTabs(Str)
+print(Expanded) -- Output: "Hello   World"
+
+local Str = "Hello\t\tWorld"
+local Expanded = StringPlus.ExpandTabs(Str)
+warn(Expanded)  -- Output: "Hello       World"
+
+local Str = "Hello\t\tWorld"
+local Expanded = StringPlus.ExpandTabs(Str, 0)
+print(Expanded) -- Output: "HelloWorld"
+```
+
+++++
+<br/>
+++++
+
+=== Translate (Str: string, MappingTable: {[number]: number}) -> string
+
+*Purpose:* Replaces all occurrences of specified characters in the given string with new characters as defined in the mapping table. The mapping table should contain a mapping of old characters (numbers representing the ASCII codes of the characters) to new characters (also represented as numbers). +
+
+The behavior of this function is similar to that of the `str.translate` method in Python.
+
+.*Parameters:*
+- `Str`: The string to perform the translation on.
+- `MappingTable`: A table that specifies the mapping of characters to be replaced. The keys of the table should be the characters to be replaced, and the values should be the characters that the keys should be replaced with.
+
+.*Retruns:*
+- `string`: The modified string with all specified characters replaced with their corresponding values in the MappingTable.
+
+*Code Example:*
+```lua
+local MappingTable = {[65] = 97, [66] = 98} -- This table maps capital A (ASCII code 65) to lowercase a (ASCII code 97), and capital B (ASCII code 66) to lowercase b (ASCII code 98).
+local OriginalStr = "AB"
+local TranslatedStr = StringPlus.Translate(OriginalStr, MappingTable)
+print(TranslatedStr)    -- Output: "ab"
+
+local OriginalStr = "Hello World!"
+local TranslatedStr = StringPlus.Translate(OriginalStr, {[72] = 104, [87] = 119})
+print(TranslatedStr)    -- Output: "hello world!"
+```
+
+++++
+<br/>
+++++
+
+=== Count (Str: string, Pattern: string, Start: number?, End: number?) -> number
+
+*Purpose:* Counts the number of occurrences of the given pattern/substring in the given string. The Start and End parameters can be used to specify a range within the Str string to search for the pattern. +
+
+.*Parameters:*
+- `Str`: The input string to search for the Pattern.
+- `Pattern`: The pattern to search for within the string. This can be a lua pattern, word, or character.
+- `Start` (Optional): The index within the string to start the search. Defaults to 1.
+- `End` (Optional): The index within the string to end the search. Defaults to the length of the Str string.
+
+.*Retruns:*
+- `number`: The number of occurrences of the Pattern in the Str string within the specified range.
+
+*Code Example:*
+```lua
+local Count = StringPlus.Count("Hello, World!", "l")
+print(Count)  -- Output: 3
+
+local Count = StringPlus.Count("Hello, World!", "l", 6)
+print(Count)  -- Output: 1
+
+local Count = StringPlus.Count("Hello, World!", "l", 6, 8)
+print(Count)  -- Output: 0
+
+local Count = StringPlus.Count("the quick brown fox jumps over the lazy dog", "the")
+print(Count)  -- Output: 2
+```
+
+++++
+<br/>
+++++
+
+=== Starts (Str: string, Prefixes: (string | {string})) -> boolean
+
+*Purpose:* Checks whether a string starts with any of the specified prefixes. +
+
+.*Parameters:*
+- `Str`: The string to check.
+- `Prefixes`: A string or an array of strings representing the prefixes to check for.
+
+.*Retruns:*
+- `boolean`: A boolean value indicating whether the string starts with any of the specified prefixes.
+
+*Code Example:*
+```lua
+local Result = StringPlus.Starts("Hello", {"H", "He"})
+print(Result)   -- Output: true
+
+Result = StringPlus.Starts("Hello", {"h", "he"})
+print(Result)   -- Output: false
+
+Result = StringPlus.Starts("Hello", "h")
+print(Result)   -- Output: false
+```
+
+++++
+<br/>
+++++
+
+=== Ends (Str: string, Suffixes: (string | {string})) -> boolean
+
+*Purpose:* This function determines whether a string ends with one of the specified suffixes. It returns `true` if the string ends with any of the suffixes, and `false` otherwise. +
+
+.*Parameters:*
+- `Str`: The string to be checked.
+- `Suffixes`: The suffix or an array of suffixes to be checked.
+
+.*Retruns:*
+- `boolean`: A boolean value indicating whether the string ends with any of the specified suffixes.
+
+*Code Example:*
+```lua
+local Result = StringPlus.Ends("hello world", {"world", "rld"})
+print(Result)   -- Output: true
+
+local Result = StringPlus.Ends("hello world", {"world", "rld", "foo"})
+print(Result)   -- Output: true
+
+local Result = StringPlus.Ends("hello world", {"foo", "bar"})
+print(Result)   -- Output: false
+
+local Result = StringPlus.Ends("file.jpeg", {".png", ".jpg", ".jpeg"})
+print(Result)   -- Output: true
+```
+
+++++
+<br/>
+++++
+
+=== Contains(Str: string, SubStrings: (string | {string})) -> boolean
+
+*Purpose:* This function returns a boolean value indicating whether the given string contains any of the specified SubStrings. If the SubStrings parameter is a string, then the function will return true if the substring is found within the Str. If SubStrings is an array of strings, then the function will return true if any of the strings in the table are found within the Str. +
+
+.*Parameters:*
+- `Str`: The string to search in.
+- `SubStrings`: The substring or substrings to search for. Can be a single string or an array of strings.
+
+.*Retruns:*
+- `boolean`: A boolean indicating whether the string contains the substring(s).
+- `string`: The substring that was found, if any.
+- `number`: The starting index of the substring in the string.
+- `number`: The ending index of the substring in the string.
+
+*Code Example:*
+```lua
+local Found, SubString, Start, End = StringPlus.Contains("Hello, world!", "world")
+print(Found, SubString, Start, End)  -- Output: true "world" 8 12
+
+local Found, SubString, Start, End = StringPlus.Contains("Hello, world!", {"Hello", "world"})
+print(Found, SubString, Start, End)  -- Output: true "Hello" 1 5
+
+local Found, SubString, Start, End = StringPlus.Contains("Hello, world!", {"Goodbye", "universe"})
+print(Found, SubString, Start, End)  -- Output: false nil 0 0
 ```
