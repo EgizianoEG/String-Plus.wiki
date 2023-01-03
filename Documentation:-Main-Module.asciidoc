@@ -96,9 +96,12 @@ NOTE: Enabling the SolveIncorrectIndexing variable may have performance implicat
 
 == Module Functions:
 
-=== Escape (Str: string) -> string
+=== Escape
 
-*Purpose:* Escapes any special (magic) characters in a string by adding a percent sign `%` before them.
+*Purpose:* Escapes any special/magic characters in a string by adding a percent sign `%` before them.
+
+*Syntax:* `Escape(Str: string) -> string`
+
 
 .*Parameters:*
 - `Str`: The string to be escaped.
@@ -119,9 +122,11 @@ print(Escaped)    -- Output: "Those are escaped brackets: %(%)"
 <br/>
 ++++
 
-=== EqualsIgnoreCase (Str_1: string, Str_2: string) -> boolean
+=== EqualsIgnoreCase
 
 *Purpose:* Compares two strings and returns `true` if they are equal, ignoring the case of the characters in the strings.
+
+*Syntax:* `EqualsIgnoreCase(Str_1: string, Str_2: string) -> boolean`
 
 .*Parameters:*
 - `Str_1`: The first string to be compared.
@@ -143,9 +148,11 @@ print(Equal)    -- Output: false
 <br/>
 ++++
 
-=== RemoveVowels (Str: string, Replacement: string?) -> string
+=== RemoveVowels
 
 *Purpose:* Removes all vowels from a string and replaces them with a specified replacement string, if provided.
+
+*Syntax:* `RemoveVowels(Str: string, Replacement: string?) -> string`
 
 .*Parameters:*
 - `Str`: The input string from which to remove the vowels.
@@ -166,9 +173,11 @@ print(NoVowels)  -- Output: "H-ll-, W-rld!"
 <br/>
 ++++
 
-=== RemoveConsonants (Str: string, Replacement: string?) -> string
+=== RemoveConsonants
 
 *Purpose:* Removes all consonants from a string and replaces them with a specified replacement string, if provided.
+
+*Syntax:* `RemoveConsonants (Str: string, Replacement: string?) -> string`
 
 .*Parameters:*
 - `Str`: The input string from which to remove the consonants.
@@ -190,9 +199,11 @@ print(NoConsonants)  -- Output: "-e--o, -o---!"
 <br/>
 ++++
 
-=== RemovePunctuation (Str: string, Replacement: string?) -> string
+=== RemovePunctuation
 
 *Purpose:* Removes all punctuation from a string and replaces them with a specified replacement string, if provided.
+
+*Syntax:* `RemovePunctuation(Str: string, Replacement: string?) -> string`
 
 .*Parameters:*
 - `Str`: The input string from which to remove the punctuation.
@@ -214,9 +225,11 @@ print(NoPunctuation)  -- Output: "Hello- World-"
 <br/>
 ++++
 
-=== RemoveExtraSpaces (Str: string) -> string
+=== RemoveExtraSpaces
 
 *Purpose:* Removes all leading, trailing, and extra spaces from a given string.
+
+*Syntax:* `RemoveExtraSpaces(Str: string) -> string`
 
 .*Parameters:*
 - `Str`: The string from which to remove extra spaces.
@@ -235,9 +248,11 @@ print(NewStr)  -- Output: "This string has extra spaces"
 <br/>
 ++++
 
-=== MatchIgnoreCase (Str: string, Pattern: string, Init: number?) -> string?
+=== MatchIgnoreCase
 
 *Purpose:* Searches for a pattern within a string and returns the first occurrence of the pattern, ignoring the case of the characters in the string and pattern.
+
+*Syntax:* `MatchIgnoreCase(Str: string, Pattern: string, Init: number?) -> string?`
 
 .*Parameters:*
 - `Str`: The string to be searched.
@@ -257,9 +272,11 @@ print(Match)    -- Output: "World"
 <br/>
 ++++
 
-=== Truncate (Str: string, Length: number, OmissionSuffix: string?) -> string
+=== Truncate
 
 *Purpose:* Truncates the given string to the specified length and adds an optional omission suffix if specified. If the string is already shorter than the Length, the original Str is returned.
+
+*Syntax:* `Truncate(Str: string, Length: number, OmissionSuffix: string?) -> string`
 
 .*Parameters:*
 - `Str`: The string to be truncated.
@@ -285,9 +302,11 @@ print(Truncated)  -- Output: "Hello"
 <br/>
 ++++
 
-=== SwapCase (Str: string) -> string
+=== SwapCase
 
 *Purpose:* Swaps the case of all the letters in the given string.
+
+*Syntax:* `SwapCase(Str: string) -> string`
 
 .*Parameters:*
 `Str`: The string to be modified.
@@ -308,9 +327,11 @@ print(Swapped) -- Output: "ThIs iS a tEsT"
 <br/>
 ++++
 
-=== Strip (Str: string, Characters: string?) -> string
+=== Strip
 
 *Purpose:* Removes leading and trailing characters from a string.
+
+*Syntax:* `Strip(Str: string, Characters: string?) -> string`
 
 .*Parameters:*
 - `Str`: The string to be stripped.
@@ -332,9 +353,11 @@ print(StrippedString)  -- Output: "he!llo"
 <br/>
 ++++
 
-=== RStrip (Str: string, Characters: string?) -> string
+=== RStrip
 
 *Purpose:* Removes the specified characters from the end of the string. If no characters are specified, the function will remove white-space characters which is equivalent to ( \t\n\v\f\r).
+
+*Syntax:* `RStrip(Str: string, Characters: string?) -> string`
 
 .*Parameters:*
 - `Str`: The input string.
@@ -358,9 +381,11 @@ print(StrippedStr)  -- Output: "Hello World"
 <br/>
 ++++
 
-=== LStrip (Str: string, Characters: string?) -> string
+=== LStrip
 
 *Purpose:* Removes leading characters from a given string. The characters to be removed can be specified as an optional parameter. If no characters are specified, the function will remove leading white-space characters (spaces, tabs, newlines, etc.) by default.
+
+*Syntax:* `LStrip(Str: string, Characters: string?) -> string`
 
 .*Parameters:*
 - `Str`: The input string to be modified.
@@ -388,11 +413,13 @@ print(StrippedStr)  -- Output: "\t  Hello World"
 <br/>
 ++++
 
-=== Center (Str: string, Length: number, FillChar: string?) -> string
+=== Center
 
 *Purpose:* Takes a string as input and centers it within a specified length, using a fill character to fill in the remaining spaces. The fill character is optional and defaults to a space if not provided. +
 
 This function behaves similarly to the Python `str.center` method.
+
+*Syntax:* `Center (Str: string, Length: number, FillChar: string?) -> string`
 
 .*Parameters:*
 - `Str`: The string to be centered.
