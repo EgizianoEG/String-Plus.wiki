@@ -475,7 +475,7 @@ print(JustifiedString)  -- Output: "*****Hello"
 <br/>
 ++++
 
-=== ExpandTabs(Str: string, TabSize: number?) -> string
+=== ExpandTabs (Str: string, TabSize: number?) -> string
 
 *Purpose:* Expands all tab characters in the given string to the specified number of spaces, as defined by the optional +`TabSize`+ parameter. If +`TabSize`+ is not provided, it defaults to 4 spaces. +
 
@@ -626,7 +626,7 @@ print(Result)   -- Output: true
 <br/>
 ++++
 
-=== Contains(Str: string, SubStrings: (string | {string})) -> boolean
+=== Contains (Str: string, SubStrings: (string | {string})) -> boolean
 
 *Purpose:* This function returns a boolean value indicating whether the given string contains any of the specified SubStrings. If the SubStrings parameter is a string, then the function will return `true` if the substring is found within the Str. If SubStrings is an array of strings, then the function will return `true` if any of the strings in the table are found within the Str. +
 
@@ -650,4 +650,629 @@ print(Found, SubString, Start, End)  -- Output: true "Hello" 1 5
 
 local Found, SubString, Start, End = StringPlus.Contains("Hello, world!", {"Goodbye", "universe"})
 print(Found, SubString, Start, End)  -- Output: false nil 0 0
+```
+
+++++
+<br/>
+++++
+
+=== SortWords (Str: string, Order: Enum.SortDirection?, ReturnArray: boolean?) -> (string | {string})
+
+*Purpose:* Sorts the words in a string alphabetically in ascending or descending order. +
+
+.*Parameters:*
+- `Str`: The string to be sorted.
+- `Order` (Optional): The sort direction, either ascending or descending. Default is ascending.
+- `ReturnArray` (Optional): If true, returns the sorted words as an array of strings. If false, returns a string with the sorted words separated by a space. Default is false.
+
+.*Retruns:*
+- `string` | `table`: If ReturnArray is true, the function returns an array of sorted words; Otherwise, the function would return a string with the sorted words separated by spaces.
+
+*Code Example:*
+```lua
+local SortedWords = StringPlus.SortWords("apple banana cherry", Enum.SortDirection.Descending, true)
+print(SortedWords)  -- Output: {"cherry", "banana", "apple"}
+
+local SortedString = StringPlus.SortWords("apple banana cherry", Enum.SortDirection.Ascending)
+print(SortedString)  -- Output: "apple banana cherry"
+
+local SortedString = StringPlus.SortWords("apple banana cherry")
+print(SortedString)  -- Output: "apple banana cherry"
+```
+
+++++
+<br/>
+++++
+
+=== AlphabeticalOrder (Array: {string}, Order: Enum.SortDirection?) -> {string}
+
+*Purpose:* Sorts the given array of strings alphabetically. +
+
+.*Parameters:*
+- `Array`: The array of strings to be sorted.
+- `Order` (Optional): The sort direction, either `Enum.SortDirection.Ascending` or `Enum.SortDirection.Descending`. If not specified, the default is `Enum.SortDirection.Ascending`.
+
+.*Retruns:*
+- `table`: The sorted array of strings.
+
+*Code Example:*
+```lua
+local SortedArray = StringPlus.AlphabeticalOrder({"foo", "bar", "baz"}, Enum.SortDirection.Ascending)
+print(table.concat(SortedArray, ", ")) -- Output: "bar, baz, foo"
+
+local SortedArray = StringPlus.AlphabeticalOrder({"foo", "bar", "baz"}, Enum.SortDirection.Descending)
+print(table.concat(SortedArray, ", ")) -- Output: "foo, baz, bar"
+
+local SortedArray = StringPlus.AlphabeticalOrder({"foo", "bar", "baz"})
+print(table.concat(SortedArray, ", ")) -- Output: "bar, baz, foo"
+```
+
+++++
+<br/>
+++++
+
+=== SortByLength (Array: {string}, Order: Enum.SortDirection?) -> {string}
+
+*Purpose:* This function sorts an array of strings by their length, in ascending or descending order. +
+
+.*Parameters:*
+- `Array`: The array of strings to be sorted.
+- `Order` (Optional): The sort direction. Acceptable values are `Enum.SortDirection.Ascending` (default) and `Enum.SortDirection.Descending`.
+
+.*Retruns:*
+- `table`: The sorted array of strings.
+
+*Code Example:*
+```lua
+local Array = {"apple", "banana", "cherry", "date", "elderberry", "fig"}
+
+print(StringPlus.SortByLength(Array))
+-- Output: {"fig", "date", "apple", "cherry", "banana", "elderberry"}
+
+print(StringPlus.SortByLength(Array, Enum.SortDirection.Descending))
+-- Output: {"elderberry", "banana", "cherry", "apple", "date", "fig"}
+```
+
+++++
+<br/>
+++++
+
+=== FilterByLength (StringArray: {string}, Length: number) -> {string}
+
+*Purpose:* Filters a given array of strings, removing all strings that do not have a specified length. +
+
+.*Parameters:*
+- `StringArray`: The array of strings to be filtered.
+- `Length`: The desired length of the strings to be kept in the array.
+
+.*Retruns:*
+- `table`: An array containing only the strings from the input array that have the specified length.
+
+*Code Example:*
+```lua
+local FilteredArray = StringPlus.FilterByLength({"Hello", "Hi", "Goodbye"}, 5)
+print(FilteredArray)  -- Output: {"Hello"}
+
+local FilteredArray = StringPlus.FilterByLength({"Hello", "Goodbye", "Hi!", "Bye"}, 3)
+print(FilteredArray)  -- Output: {"Hi!", "Bye"}
+```
+
+++++
+<br/>
+++++
+
+=== LongestWord (Str: string) -> (string, number)
+
+*Purpose:* Returns the longest word in the input string, along with the number of characters in that word. +
+
+.*Parameters:*
+- `Str`: The input string to get the longest word from.
+
+.*Retruns:*
+- `string`: The longest word found in the string.
+- `number`: The total number of characters in the found word.
+
+*Code Example:*
+```lua
+local LongestWord, Characters = StringPlus.LongestWord("The quick brown fox jumps over the lazy dog")
+print(LongestWord, Characters)  -- Output: "jumps" 5
+
+local LongestWord, Characters = StringPlus.LongestWord("Some text to check for the longest word...")
+print(LongestWord, Characters)  -- Output: "longest" 7
+```
+
+NOTE: The function will only consider alphabetical characters when finding the longest word in the string, and any other characters will be ignored.
+
+NOTE: If the input string is empty or contains any other characters which are not alphabetical, this function will return an empty string and a character count of 0.
+
+++++
+<br/>
+++++
+
+=== ReverseWords (Str: string) -> string
+
+*Purpose:* This function takes a string as input and returns a new string where all the words in the original string are reversed. The order of the words in the returned string is the same as in the original string. +
+
+.*Parameters:*
+- `Str`: The string to be processed.
+
+.*Retruns:*
+- `string`: The string with reversed words.
+
+*Code Example:*
+```lua
+local Reversed = StringPlus.ReverseWords("Hello world")
+print(Reversed)  -- Output: "olleH dlrow"
+```
+
+++++
+<br/>
+++++
+
+=== CamelCase (Str: string) -> string
+
+*Purpose:* Converts a string or words separated by underscores into a string in camel case format. +
+
+.*Parameters:*
+- `Str`: The input string to be converted to camel case format.
+
+.*Retruns:*
+- `string`: The input string in camel case format.
+
+*Code Example:*
+```lua
+local Str = "hello_world"
+print(StringPlus.CamelCase(Str))  -- Output: "helloWorld"
+
+local Str = "HelloWorld"
+print(StringPlus.CamelCase(Str))  -- Output: "helloWorld"
+
+local Str = "Hello_world"
+print(StringPlus.CamelCase(Str))  -- Output: "helloWorld"
+```
+
+++++
+<br/>
+++++
+
+=== SnakeCase (Str: string) -> string
+
+*Purpose:* This function converts a given string to snake case, a naming convention where all spaces and punctuation are replaced with underscores, and all letters are lowercase. If the input string is all uppercase, it will be converted to lowercase. +
+
+.*Parameters:*
+- `Str`: The input string to be converted to snake case.
+
+.*Retruns:*
+- `string`: The input string in snake case.
+
+*Code Example:*
+```lua
+local SnakeCase = StringPlus.SnakeCase("ThisIsASentence")
+print(SnakeCase) -- Output: "this_is_a_sentence"
+
+local SnakeCase = StringPlus.SnakeCase("thisIsASentence")
+print(SnakeCase) -- Output: "this_is_a_sentence"
+
+local SnakeCase = StringPlus.SnakeCase("ThisIsASentence123")
+print(SnakeCase) -- Output: "this_is_a_sentence123"
+
+local SnakeCase = StringPlus.SnakeCase("This_Is_A_Sentence")
+print(SnakeCase) -- Output: "this_is_a_sentence"
+
+local SnakeCase = StringPlus.SnakeCase("this_is_a_sentence")
+print(SnakeCase) -- Output: "this_is_a_sentence"
+```
+
+NOTE: This function does not handle input strings that are all lowercase characters and will return the input string as is.
+
+++++
+<br/>
+++++
+
+=== UniqueWords (Str: string, ReturnString: boolean?) -> (string | {string})
+
+*Purpose:* This function returns an array or string of unique words in a given input string. +
+
+.*Parameters:*
+- `Str`: The input string.
+- `ReturnString`: A boolean value indicating whether to return the unique words as a string `true` or as an array of strings `false`. If this parameter is not provided, the default value is `false`.
+
+.*Retruns:*
+- `string` | `table`: If ReturnString is `true`, the function returns a string of unique words separated by a single space; otherwise, the function returns an array of unique words.
+
+*Code Example:*
+```lua
+local UniqueWords = StringPlus.UniqueWords("This is a string. This is also a text.")
+print(UniqueWords)
+-- Output: {"string", "also", "text"}
+
+local UniqueWords = StringPlus.UniqueWords("This is a string. This is also a text.", true)
+print(UniqueWords)
+-- Output: "string also text"
+```
+
+++++
+<br/>
+++++
+
+=== AnalyzeText (Str: string) -> ({[string]: any})
+
+*Purpose:* AnalyzeText is a function that takes a string as an input and returns a dictionary containing various statistics about the string. The statistics include the number of all characters, alphabetical characters, words, unique words, common words, shortest and longest words, average word length, vowels, consonants, digits, punctuation marks, and lines in the string. +
+
+.*Parameters:*
+- `Str`: A string to be analyzed.
+
+.*Retruns:*
+- `table`: A dictionary containing the following key-value pairs:
+    * `AllCharacterCount`: The number of all characters in the string.
+    * `AlphaCharacterCount`: The number of alphabetical characters in the string.
+    * `WordCount`: The number of words in the string.
+    * `WordAppearCount`: A dictionary containing the    frequency of each word in the string.
+    * `UniqueWordCount`: The number of unique words in  the string.
+    * `CommonWordCount`: The number of common words in  the string.
+    * `ShortestWord`: A dictionary containing the   shortest word in the string and its length.
+    * `LongestWord`: A dictionary containing the    longest word in the string and its length.
+    * `AvgWordLength`: The average length of words in   the string.
+    * `VowelCount`: The number of vowels in the string.
+    * `ConsonantCount`: The number of consonants in     the string.
+    * `DigitCount`: The number of digits in the string.
+    * `PunctuationCount`: The number of punctuation     marks in the string.
+    * `LineCount`: The number of lines in the string.
+
+*Code Example:*
+```lua
+local Str = "Hello, world! This is a test string."
+local Stats = StringPlus.AnalyzeText(Str)
+
+print(Stats.WordCount)          -- Output: 7
+print(Stats.ShortestWord.Word)  -- Output: "a"
+print(Stats.LongestWord.Word)   -- Output: "string"
+```
+
+++++
+<br/>
+++++
+
+=== Expand (Str: string, Subset: {[string | number]: any}) -> string
+
+*Purpose:* The StringPlus.Expand function takes in a string and a table of replacements (called Subset) and returns a new string with the specified replacements made. The function uses the pattern `"%${([%w_ %.%(#%)]+)"` to identify which substrings in the input string should be replaced. The Subset table should contain keys that match the substrings to be replaced and values that are the desired replacements. In addition to simple string replacements, the function also supports nested table keys and table numeric indices (TNI) in the Subset table. +
+
+.*Parameters:*
+- `Str`: The string to expand.
+- `Subset`: A table containing the values that will be used to expand the string.
+
+.*Retruns:*
+- `string`: The expanded string.
+
+*Code Example:*
+```lua
+local Subset = {
+	Name = "John",
+	Mood = "good",
+	[1] = "apple",
+	[2] = "banana",
+	[3] = "orange"
+}
+
+local Str = "Hello ${Name}, how are you? I hope you're having a ${Mood} day. Here's a list of items: ${(#1)}, ${(#2)}, ${(#3)}."
+local ExpandedStr, Replacements = StringPlus.Expand(Str, Subset)
+print(ExpandedStr)  -- Output: "Hello John, how are you? I hope you're having a good day. Here's a list of items: apple, banana, orange."
+
+local Subset = {
+	["Name"] = "John",
+	["Age"] = 25,
+	["Achievements"] = {
+		"Graduated with honors",
+		"Won a medal in a science fair",
+		"Became a black belt in karate"
+	},
+	["Hobbies"] = {
+		"Swimming",
+		"Running",
+		"Reading"
+	},
+	["Location"] = "New York"
+}
+
+local StringToExpand = "My name is ${Name} and I am ${Age} years old. I am from ${Location} and I enjoy ${Hobbies.1} and ${Hobbies.3}. Some of my achievements include: ${Achievements.1}, ${Achievements.2}, and ${Achievements.3}. I have also completed the marathon in 3 hours!"
+local ExpandedString = StringPlus.Expand(StringToExpand, Subset)
+print(ExpandedString)
+-- Output: "My name is John and I am 25 years old. I am from New York and I enjoy Swimming and Reading. Some of my achievements include: Graduated with honors, Won a medal in a science fair, and Became a black belt in karate. I have also completed the marathon in 3 hours!"
+```
+
+NOTE: This function does not support any mathematical operation in the given string.
+
+NOTE: Anything is not found in the given Subset table would be replaced with the `"-nil-"` text.
+
+++++
+<br/>
+++++
+
+=== ApplyTitleCase (Str: string, Strict: boolean?) -> string
+
+*Purpose:* This function converts the input string to title case, following the English title case rules. The first character of the first word and the first character of any word after a space are always capitalized. Any character after a hyphen (-) is always lower-cased. If the `Strict` parameter is set to true, the function will lower-case any word that is not considered a proper noun. If the `Strict` parameter is set to false or not provided, the function will apply title case to all words in the input string. +
+
+.*Parameters:*
+- `Str`: The input string to be converted to title case.
+- `Strict`: A boolean value indicating whether the function should strictly follow the English title case rules or not. If set to true, the function will lower-case any word that is not considered a proper noun. If set to false or not provided, the function will apply title case to all words in the input string.
+
+.*Retruns:*
+- `string`: The input string in title case.
+
+*Code Example:*
+```lua
+local Str = "this is an example title"
+local AppliedTitleCase = StringPlus.ApplyTitleCase(Str, true)
+print(AppliedTitleCase)  -- Output: "This Is an Example Title"
+
+local AppliedTitleCase = StringPlus.ApplyTitleCase(Str, false)
+print(AppliedTitleCase)  -- Output: "This Is An Example Title"
+
+local AppliedTitleCase = StringPlus.ApplyTitleCase("the quick BROWN fox")
+print(AppliedTitleCase)  -- Output: "The Quick Brown Fox"
+```
+
+++++
+<br/>
+++++
+
+=== Lines (Str: string, KeepEnds: boolean?, ReturnAsATuple: boolean?) -> ({string} | ...string)
+
+*Purpose:* This function is used to split a given string into a list of lines, where each element in the returned array or each returned tuple element is a string representing a single line. +
+
+.*Parameters:*
+- `Str`: A string representing the input string to be split into lines.
+- `KeepEnds` (Optional): A boolean value indicating whether to keep the line endings (e.g. "\r\n") in the returned strings. The default value is false.
+- `ReturnAsATuple` (Optional): A boolean value indicating whether to return the lines as a tuple. The default value is false.
+
+.*Retruns:*
+- `...string` | `table`: Am array of strings representing the lines in the input string, or a tuple of strings representing the lines if the ReturnAsATuple parameter is set to true. Each element in the list/tuple represents a single line in the input string, and includes the line ending characters if the KeepEnds parameter is set to true. If the input string does not contain any line endings, the function will return a list/tuple with a single element representing the input string.
+
+*Code Example:*
+```lua
+local Text = "This is a multi-line string\r\nThis is the second line\nThis is the third line\rThis is the fourth line"
+print(StringPlus.Lines(Text))
+-- Output: {"This is a multi-line string", "This is the second line", "This is the third line", "This is the fourth line"}
+
+print(StringPlus.Lines(Text, true))
+-- Output: {"This is a multi-line string\r\n", "This is the second line\n", "This is the third line\r", "This is the fourth line"}
+
+print(StringPlus.Lines(Text, false, true))
+-- Output: "This is a multi-line string", "This is the second line", "This is the third line", "This is the fourth line"
+```
+
+++++
+<br/>
+++++
+
+=== RFind (Str: string, Sub: string, Start: number?, End: number?) -> (number?, number?)
+
+*Purpose:* The RFind function returns the starting and ending indices of the last occurrence of the Sub string within the Str string, searching backwards from the optional End index to the optional Start index. If Sub is not found within the specified range, the function returns nil for both indices. +
+
+.*Parameters:*
+- `Str`: The string in which the search will take place.
+- `Sub`: The substring to be searched for.
+- `Start`: The starting position of the search. Defaults to the first character in the string (from backwards)
+- `End`: The ending position of the search. Defaults to the length of the string.
+
+.*Retruns:*
+- `number`: The starting position of the found substring, or nil if not found.
+- `number`: The ending position of the found substring, or nil if not found.
+
+*Code Example:*
+```lua
+local Str = "The quick brown fox jumps over the lazy dog."
+local Sub = "the"
+
+-- Find the last occurrence of "the" within the string:
+local Start, End = StringPlus.RFind(Str, Sub)
+print(Start, End)  -- Output: 32 34
+
+-- Find the last occurrence of "the" within the first half of the string (not found):
+local Start, End = StringPlus.RFind(Str, Sub, 1, #Str / 2)
+print(Start, End)  -- Output: nil nil
+
+-- Find the last occurrence of "fox" within the string:
+local Start, End = StringPlus.RFind(Str, "fox")
+print(Start, End)  -- Output: 17 19
+
+-- Find the last occurrence of "cat" within the string (not found):
+local Start, End = StringPlus.RFind(Str, "cat")
+print(Start, End)  -- Output: nil nil
+```
+
+++++
+<br/>
+++++
+
+=== Partition (Str: string, Separator: string, ReturnAsArray: boolean?) -> (...string | {string})
+
+*Purpose:* This function takes in a string Str and a separator string Separator, and returns a tuple or an array (depending on the value of ReturnAsArray) containing three strings.
+
+.*Parameters:*
+- `Str`: A string value that represents the input string to be partitioned.
+- `Separator`: A string value that represents the separator string used to partition Str.
+- `ReturnAsArray` (Optional): A boolean value that specifies whether the function should return the resulting partition as an array or as a tuple. If it is not provided or is nil, the function returns the partition as a tuple.
+
+.*Retruns:*
+A tuple or an array containing three strings:
+
+- The first element is the substring of Str before the first occurrence of Separator (if it exists).
+- The second element is the substring of Str between the first occurrence of Separator and the last occurrence of Separator (if it exists).
+- The third element is the substring of Str after the last occurrence of Separator (if it exists)
+
+*Code Example:*
+```lua
+local Str = "Hello, World!"
+local p1, p2, p3 = StringPlus.Partition(Str, "|")
+print(p1)   -- Outputs: "Hello, World!" (original string)
+print(p2)   -- Outputs: nil
+print(p3)   -- Outputs: nil
+
+local Part = StringPlus.Partition(Str, "|", true)
+print(Part)  -- Outputs: "Hello, World!" (original string)
+
+
+local Str = "Hello, World! How are you doing today?"
+local p1, p2, p3 = StringPlus.Partition(Str, ", ")
+print(p1)   -- Outputs: "Hello"
+print(p2)   -- Outputs: ", "
+print(p3)   -- Outputs: "World! How are you doing today?"
+
+local Parts = StringPlus.Partition(Str, ", ", true)
+print(Parts[1])   -- Outputs: "Hello"
+print(Parts[2])   -- Outputs: ", "
+print(Parts[3])   -- Outputs: "World! How are you doing today?"
+```
+
+++++
+<br/>
+++++
+
+=== RPartition (Str: string, Separator: string, ReturnAsArray: boolean?) -> (...string | {string})
+
+*Purpose:* RPartition is a function that returns a tuple or an array containing three strings: the part of the string before the first occurrence of the separator, the separator string itself, and the part of the string after the separator. If the separator is not found in the string, the entire string is returned. +
+
+This function will return the first occurrence starting from the end of the string and Not like the Partition function.
+
+.*Parameters:*
+- `Str`: A string value that represents the original string that needs to be partitioned.
+- `Separator`: A string value that represents the boundary between the first and second substrings.
+- `ReturnAsArray` (Optional): An optional boolean value that determines whether the function should return the three substrings as separate values (if `true`) or as a single array value (if `false`). The default value for this input is `false`.
+
+.*Retruns:*
+A tuple or an array containing three strings:
+
+- The first element is the substring of Str before the first occurrence of Separator (if it exists).
+- The second element is the substring of Str between the first occurrence of Separator and the last occurrence of Separator (if it exists).
+- The third element is the substring of Str after the last occurrence of Separator (if it exists)
+
+*Code Example:*
+```lua
+local Str = "Hello, World!"
+
+-- Separate the Str into three parts, using the space character as the separator
+local left, separator, right = StringPlus.RPartition(Str, " ")
+print(left)         -- Output: "Hello,"
+print(separator)    -- Output: " "
+print(right)        -- Output: "World!"
+
+-- Separate the Str into three parts, using the comma character as the separator, and get an array of parts
+local parts =  StringPlus.RPartition(Str, ",", true)
+print(parts[1])     -- Output: "Hello"
+print(parts[2])     -- Output: ","
+print(parts[3])     -- Output: " World!"
+
+-- If the separator is not found, the original Str is returned as the left part and the right part is an empty Str
+local left, separator, right =  StringPlus.RPartition(Str, "?")
+print(left)         -- Output: "Hello, World!"
+print(separator)    -- Output: nil
+print(right)        -- Output: nil
+
+-- Separate the Str into three parts, using the word "bananas" as the separator.
+local Str = "I could eat bananas all day, bananas are my favorite fruit."
+local left, separator, right =  StringPlus.RPartition(Str, "bananas")
+print(left)         -- Output: "I could eat bananas all day, "
+print(separator)    -- Output: "bananas"
+print(right)        -- Output: " are my favorite fruit."
+```
+
+++++
+<br/>
+++++
+
+=== BinaryEncode (Str: string) -> string
+
+*Purpose:* The BinaryEncode function takes in a string and returns its binary encoding, where each character is represented as an 8-bit binary string, separated by a space. +
+
+.*Parameters:*
+- `Str`: The string to be encoded.
+
+.*Retruns:*
+- `string`: The binary encoded string, with each character being separated by a space.
+
+*Code Example:*
+```lua
+local BinaryEncodedString = StringPlus.BinaryEncode("Hello, World!")
+print(BinaryEncodedString)  -- Output: "01001000 01100101 01101100 01101100 01101111 00101100 00100000 01010111 01101111 01110010 01101100 01100100 00100001"
+
+local BinaryEncodedString = StringPlus.BinaryEncode("Hello, 世界!")
+print(BinaryEncodedString)  -- Output: "01001000 01100101 01101100 01101100 01101111 00101100 00100000 11100111 10111010 11100111 11101111 11100111 01100001"
+
+local BinaryEncodedString = StringPlus.BinaryEncode("")
+print(BinaryEncodedString)  -- Output: ""
+```
+
+++++
+<br/>
+++++
+
+=== BinaryDecode (Encoded: (string | number)) -> string
+
+*Purpose:* This function takes in a single parameter Encoded which is either a string or a number. It converts this value to a string, removes any spaces in it, and processes each 8-bit binary sequence. It converts each sequence to a number and then converts this number to its corresponding ASCII character. The resulting string is returned. +
+
+.*Parameters:*
+- `Encoded`: The binary string to be decoded.
+
+.*Retruns:*
+- `string`: A string representing the decoded binary.
+
+*Code Example:*
+```lua
+local Encoded = "01001000 01100101 01101100 01101100 01101111"
+local DecodedStr = StringPlus.BinaryDecode(Encoded)
+print(DecodedStr)  -- Output: "Hello"
+
+local Encoded = 010010000110010101101100011011000110111100100001001000000101010001101000011010010111001100100000011101110110000101110011001000000110000100100000011001110111001001100101011001010111010001101001011011100110011100101110
+local DecodedStr = StringPlus.BinaryDecode(Encoded)
+print(DecodedStr)  -- Output: "Hello! This was a greeting
+```
+
+++++
+<br/>
+++++
+
+=== HexEncode (Str: string) -> string
+
+*Purpose:* This function takes a string as an input and returns a string of hexadecimal characters representing the input string. If the input string is empty, the function simply returns nil. +
+
+.*Parameters:*
+- `Str`: A string value to be encoded in hexadecimal.
+
+.*Retruns:*
+- `string`: A string of hexadecimal characters representing the input string.
+
+*Code Example:*
+```lua
+print(StringPlus.HexEncode("Hello, World!"))  -- Output: "48656c6c6f2c20576f726c6421"
+print(StringPlus.HexEncode("abc123"))         -- Output: "616263313233"
+print(StringPlus.HexEncode(""))               -- Output: nil
+```
+
+++++
+<br/>
+++++
+
+=== HexDecode (HexStr: string) -> string?
+
+*Purpose:* This function takes a single string argument HexStr which represents a string of hexadecimal digits. If HexStr does not contain only hexadecimal digits (i.e. it contains any characters other than 0-9, a-f, and A-F), the function returns nil. Otherwise, it returns a string containing the decoded version of HexStr. +
+
+The decoding is done by replacing each pair of hexadecimal digits with the corresponding ASCII character. For example, the string "41 42 43" (which represents the hexadecimal digits "ABC") would be decoded as the string "ABC". +
+
+.*Parameters:*
+- `HexStr`: The input string containing hexadecimal characters/digits (0-9, a-f, A-F).
+
+.*Retruns:*
+- `string`: The decoded string if the HexStr parameter is a valid string of hexadecimal characters/digits.
+
+*Code Example:*
+```lua
+local Decoded = StringPlus.HexDecode("48656c6c6f20576f726c64")
+print(Decoded)  -- Output: "Hello World"
+
+local InvalidHex = StringPlus.HexDecode("48656c6c6f207$726c64")
+print(InvalidHex)  -- Output: nil
+
+local MixedCaseHex = StringPlus.HexDecode("48656C6C6F20576F726C64")
+print(MixedCaseHex)  -- Output: "Hello World"
 ```
