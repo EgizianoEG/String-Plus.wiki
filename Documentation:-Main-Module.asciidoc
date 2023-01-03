@@ -138,7 +138,7 @@ print(Escaped)    -- Output: "Those are escaped brackets: %(%)"
 *Code Example:*
 ```lua
 local Equal = StringPlus.EqualsIgnoreCase("Hello", "hello")
-print(Equal_1)    -- Output: true
+print(Equal)    -- Output: true
 
 local Equal = StringPlus.EqualsIgnoreCase("Hello", "hellooo")
 print(Equal)    -- Output: false
@@ -419,7 +419,7 @@ print(StrippedStr)  -- Output: "\t  Hello World"
 
 This function behaves similarly to the Python `str.center` method.
 
-*Syntax:* `Center (Str: string, Length: number, FillChar: string?) -> string`
+*Syntax:* `Center(Str: string, Length: number, FillChar: string?) -> string`
 
 .*Parameters:*
 - `Str`: The string to be centered.
@@ -442,11 +442,13 @@ print(Centered)  -- Output: "++Hello++"
 <br/>
 ++++
 
-=== RJust (Str: string, Length: number, FillChar: string?) -> string
+=== RJust
 
 *Purpose:* Tight-justifies the given string by padding it with the specified filling character up to the given length. If the length of the given string is already equal to or greater than the given length, the original string is returned without padding. +
 
 This function behaves similarly to the `str.rjust` method in Python.
+
+*Syntax:* `RJust(Str: string, Length: number, FillChar: string?) -> string`
 
 .*Parameters:*
 - `Str`: The string to be right-justified.
@@ -475,11 +477,13 @@ print(JustifiedString)  -- Output: "Hello"
 <br/>
 ++++
 
-=== LJust (Str: string, Length: number, FillChar: string?) -> string
+=== LJust
 
 *Purpose:* Aligns the given string to the left by padding it with the given fill character until it reaches the desired length. If the length of the string is already equal to or greater than the provided length, the original string is returned as is. +
 
 This function behaves similarly to the `str.ljust` method in Python.
+
+*Syntax:* `LJust(Str: string, Length: number, FillChar: string?) -> string`
 
 .*Parameters:*
 - `Str`: The string to be left-aligned.
@@ -502,11 +506,13 @@ print(JustifiedString)  -- Output: "*****Hello"
 <br/>
 ++++
 
-=== ExpandTabs (Str: string, TabSize: number?) -> string
+=== ExpandTabs
 
 *Purpose:* Expands all tab characters in the given string to the specified number of spaces, as defined by the optional +`TabSize`+ parameter. If +`TabSize`+ is not provided, it defaults to 4 spaces. +
 
 This function behaves similarly to the `str.expandtabs` method in Python.
+
+*Syntax:* `ExpandTabs(Str: string, TabSize: number?) -> string`
 
 .*Parameters:*
 - `Str`: The string in which to expand all tab characters.
@@ -534,11 +540,13 @@ print(Expanded) -- Output: "HelloWorld"
 <br/>
 ++++
 
-=== Translate (Str: string, MappingTable: {[number]: number}) -> string
+=== Translate
 
 *Purpose:* Replaces all occurrences of specified characters in the given string with new characters as defined in the mapping table. The mapping table should contain a mapping of old characters (numbers representing the ASCII codes of the characters) to new characters (also represented as numbers). +
 
 The behavior of this function is similar to that of the `str.translate` method in Python.
+
+*Syntax:* `Translate(Str: string, MappingTable: {[number]: number}) -> string`
 
 .*Parameters:*
 - `Str`: The string to perform the translation on.
@@ -564,9 +572,11 @@ print(TranslatedStr)    -- Output: "hello world!"
 <br/>
 ++++
 
-=== Count (Str: string, Pattern: string, Start: number?, End: number?) -> number
+=== Count
 
 *Purpose:* Counts the number of occurrences of the given pattern/substring in the given string. The Start and End parameters can be used to specify a range within the Str string to search for the pattern. +
+
+*Syntax:* `Count(Str: string, Pattern: string, Start: number?, End: number?) -> number`
 
 .*Parameters:*
 - `Str`: The input string to search for the Pattern.
@@ -596,9 +606,11 @@ print(Count)  -- Output: 2
 <br/>
 ++++
 
-=== Starts (Str: string, Prefixes: (string | {string})) -> boolean
+=== Starts
 
 *Purpose:* Checks whether a string starts with any of the specified prefixes. +
+
+*Syntax:* `Starts(Str: string, Prefixes: (string | {string})) -> boolean`
 
 .*Parameters:*
 - `Str`: The string to check.
@@ -623,9 +635,11 @@ print(Result)   -- Output: false
 <br/>
 ++++
 
-=== Ends (Str: string, Suffixes: (string | {string})) -> boolean
+=== Ends
 
 *Purpose:* This function determines whether a string ends with one of the specified suffixes. It returns `true` if the string ends with any of the suffixes, and `false` otherwise. +
+
+*Syntax:* `Ends(Str: string, Suffixes: (string | {string})) -> boolean`
 
 .*Parameters:*
 - `Str`: The string to be checked.
@@ -683,9 +697,11 @@ print(Found, SubString, Start, End)  -- Output: false nil 0 0
 <br/>
 ++++
 
-=== SortWords (Str: string, Order: Enum.SortDirection?, ReturnArray: boolean?) -> (string | {string})
+=== SortWords
 
 *Purpose:* Sorts the words in a string alphabetically in ascending or descending order. +
+
+*Syntax:* `SortWords(Str: string, Order: Enum.SortDirection?, ReturnArray: boolean?) -> (string | {string})`
 
 .*Parameters:*
 - `Str`: The string to be sorted.
@@ -711,12 +727,14 @@ print(SortedString)  -- Output: "apple banana cherry"
 <br/>
 ++++
 
-=== AlphabeticalOrder (Array: {string}, Order: Enum.SortDirection?) -> {string}
+=== AlphabeticalOrder
 
 *Purpose:* Sorts the given array of strings alphabetically. +
 
+*Syntax:* `AlphabeticalOrder(StringArray: {string}, Order: Enum.SortDirection?) -> {string}`
+
 .*Parameters:*
-- `Array`: The array of strings to be sorted.
+- `StringArray`: The array of strings to be sorted.
 - `Order` (Optional): The sort direction, either `Enum.SortDirection.Ascending` or `Enum.SortDirection.Descending`. If not specified, the default is `Enum.SortDirection.Ascending`.
 
 .*Retruns:*
@@ -738,12 +756,14 @@ print(table.concat(SortedArray, ", ")) -- Output: "bar, baz, foo"
 <br/>
 ++++
 
-=== SortByLength (Array: {string}, Order: Enum.SortDirection?) -> {string}
+=== SortByLength
 
 *Purpose:* This function sorts an array of strings by their length, in ascending or descending order. +
 
+*Syntax:* `SortByLength(StringArray: {string}, Order: Enum.SortDirection?) -> {string}`
+
 .*Parameters:*
-- `Array`: The array of strings to be sorted.
+- `StringArray`: The array of strings to be sorted.
 - `Order` (Optional): The sort direction. Acceptable values are `Enum.SortDirection.Ascending` (default) and `Enum.SortDirection.Descending`.
 
 .*Retruns:*
@@ -764,9 +784,11 @@ print(StringPlus.SortByLength(Array, Enum.SortDirection.Descending))
 <br/>
 ++++
 
-=== FilterByLength (StringArray: {string}, Length: number) -> {string}
+=== FilterByLength
 
 *Purpose:* Filters a given array of strings, removing all strings that do not have a specified length. +
+
+*Syntax:* `FilterByLength(StringArray: {string}, Length: number) -> {string}`
 
 .*Parameters:*
 - `StringArray`: The array of strings to be filtered.
@@ -788,9 +810,11 @@ print(FilteredArray)  -- Output: {"Hi!", "Bye"}
 <br/>
 ++++
 
-=== LongestWord (Str: string) -> (string, number)
+=== LongestWord
 
 *Purpose:* Returns the longest word in the input string, along with the number of characters in that word. +
+
+*Syntax:* `LongestWord(Str: string) -> (string, number)`
 
 .*Parameters:*
 - `Str`: The input string to get the longest word from.
@@ -816,9 +840,11 @@ NOTE: If the input string is empty or contains any other characters which are no
 <br/>
 ++++
 
-=== ReverseWords (Str: string) -> string
+=== ReverseWords
 
 *Purpose:* This function takes a string as input and returns a new string where all the words in the original string are reversed. The order of the words in the returned string is the same as in the original string. +
+
+*Syntax:* `ReverseWords(Str: string) -> string`
 
 .*Parameters:*
 - `Str`: The string to be processed.
@@ -836,9 +862,11 @@ print(Reversed)  -- Output: "olleH dlrow"
 <br/>
 ++++
 
-=== CamelCase (Str: string) -> string
+=== CamelCase
 
 *Purpose:* Converts a string or words separated by underscores into a string in camel case format. +
+
+*Syntax:* `CamelCase(Str: string) -> string`
 
 .*Parameters:*
 - `Str`: The input string to be converted to camel case format.
@@ -862,12 +890,14 @@ print(StringPlus.CamelCase(Str))  -- Output: "helloWorld"
 <br/>
 ++++
 
-=== SnakeCase (Str: string) -> string
+=== SnakeCase
 
 *Purpose:* This function converts a given string to snake case, a naming convention where all spaces and punctuation are replaced with underscores, and all letters are lowercase. If the input string is all uppercase, it will be converted to lowercase. +
 
 .*Parameters:*
 - `Str`: The input string to be converted to snake case.
+
+*Syntax:* `SnakeCase(Str: string) -> string`
 
 .*Retruns:*
 - `string`: The input string in snake case.
@@ -896,13 +926,15 @@ NOTE: This function does not handle input strings that are all lowercase charact
 <br/>
 ++++
 
-=== UniqueWords (Str: string, ReturnString: boolean?) -> (string | {string})
+=== UniqueWords
 
 *Purpose:* This function returns an array or string of unique words in a given input string. +
 
 .*Parameters:*
 - `Str`: The input string.
 - `ReturnString`: A boolean value indicating whether to return the unique words as a string `true` or as an array of strings `false`. If this parameter is not provided, the default value is `false`.
+
+*Syntax:* `UniqueWords(Str: string, ReturnString: boolean?) -> (string | {string})`
 
 .*Retruns:*
 - `string` | `table`: If ReturnString is `true`, the function returns a string of unique words separated by a single space; otherwise, the function returns an array of unique words.
@@ -922,9 +954,11 @@ print(UniqueWords)
 <br/>
 ++++
 
-=== AnalyzeText (Str: string) -> ({[string]: any})
+=== AnalyzeText
 
 *Purpose:* AnalyzeText is a function that takes a string as an input and returns a dictionary containing various statistics about the string. The statistics include the number of all characters, alphabetical characters, words, unique words, common words, shortest and longest words, average word length, vowels, consonants, digits, punctuation marks, and lines in the string. +
+
+*Syntax:* `AnalyzeText(Str: string) -> ({[string]: any}`
 
 .*Parameters:*
 - `Str`: A string to be analyzed.
@@ -960,9 +994,11 @@ print(Stats.LongestWord.Word)   -- Output: "string"
 <br/>
 ++++
 
-=== Expand (Str: string, Subset: {[string | number]: any}) -> string
+=== Expand
 
 *Purpose:* The StringPlus.Expand function takes in a string and a table of replacements (called Subset) and returns a new string with the specified replacements made. The function uses the pattern `"%${([%w_ %.%(#%)]+)"` to identify which substrings in the input string should be replaced. The Subset table should contain keys that match the substrings to be replaced and values that are the desired replacements. In addition to simple string replacements, the function also supports nested table keys and table numeric indices (TNI) in the Subset table. +
+
+*Syntax:* `Expand(Str: string, Subset: {[string | number]: any}) -> string`
 
 .*Parameters:*
 - `Str`: The string to expand.
@@ -1015,9 +1051,11 @@ NOTE: Anything is not found in the given Subset table would be replaced with the
 <br/>
 ++++
 
-=== ApplyTitleCase (Str: string, Strict: boolean?) -> string
+=== ApplyTitleCase
 
 *Purpose:* This function converts the input string to title case, following the English title case rules. The first character of the first word and the first character of any word after a space are always capitalized. Any character after a hyphen (-) is always lower-cased. If the `Strict` parameter is set to true, the function will lower-case any word that is not considered a proper noun. If the `Strict` parameter is set to false or not provided, the function will apply title case to all words in the input string. +
+
+*Syntax:* `ApplyTitleCase(Str: string, Strict: boolean?) -> string`
 
 .*Parameters:*
 - `Str`: The input string to be converted to title case.
@@ -1043,9 +1081,11 @@ print(AppliedTitleCase)  -- Output: "The Quick Brown Fox"
 <br/>
 ++++
 
-=== Lines (Str: string, KeepEnds: boolean?, ReturnAsATuple: boolean?) -> ({string} | ...string)
+=== Lines
 
 *Purpose:* This function is used to split a given string into a list of lines, where each element in the returned array or each returned tuple element is a string representing a single line. +
+
+*Syntax:* `Lines(Str: string, KeepEnds: boolean?, ReturnAsATuple: boolean?) -> (...string | {string})) -> string`
 
 .*Parameters:*
 - `Str`: A string representing the input string to be split into lines.
@@ -1072,9 +1112,11 @@ print(StringPlus.Lines(Text, false, true))
 <br/>
 ++++
 
-=== RFind (Str: string, Sub: string, Start: number?, End: number?) -> (number?, number?)
+=== RFind
 
 *Purpose:* The RFind function returns the starting and ending indices of the last occurrence of the Sub string within the Str string, searching backwards from the optional End index to the optional Start index. If Sub is not found within the specified range, the function returns nil for both indices. +
+
+*Syntax:* `RFind(Str: string, Sub: string, Start: number?, End: number?) -> (number?, number?)) -> string`
 
 .*Parameters:*
 - `Str`: The string in which the search will take place.
@@ -1112,9 +1154,11 @@ print(Start, End)  -- Output: nil nil
 <br/>
 ++++
 
-=== Partition (Str: string, Separator: string, ReturnAsArray: boolean?) -> (...string | {string})
+=== Partition
 
 *Purpose:* This function takes in a string Str and a separator string Separator, and returns a tuple or an array (depending on the value of ReturnAsArray) containing three strings.
+
+*Syntax:* `Partition(Str: string, Separator: string, ReturnAsArray: boolean?) -> (...string | {string})`
 
 .*Parameters:*
 - `Str`: A string value that represents the input string to be partitioned.
@@ -1156,11 +1200,13 @@ print(Parts[3])   -- Outputs: "World! How are you doing today?"
 <br/>
 ++++
 
-=== RPartition (Str: string, Separator: string, ReturnAsArray: boolean?) -> (...string | {string})
+=== RPartition
 
 *Purpose:* RPartition is a function that returns a tuple or an array containing three strings: the part of the string before the first occurrence of the separator, the separator string itself, and the part of the string after the separator. If the separator is not found in the string, the entire string is returned. +
 
 This function will return the first occurrence starting from the end of the string and Not like the Partition function.
+
+*Syntax:* `RPartition(Str: string, Separator: string, ReturnAsArray: boolean?) -> (...string | {string})`
 
 .*Parameters:*
 - `Str`: A string value that represents the original string that needs to be partitioned.
@@ -1208,9 +1254,11 @@ print(right)        -- Output: " are my favorite fruit."
 <br/>
 ++++
 
-=== BinaryEncode (Str: string) -> string
+=== BinaryEncode
 
 *Purpose:* The BinaryEncode function takes in a string and returns its binary encoding, where each character is represented as an 8-bit binary string, separated by a space. +
+
+*Syntax:* `BinaryEncode (Str: string) -> string`
 
 .*Parameters:*
 - `Str`: The string to be encoded.
@@ -1234,9 +1282,11 @@ print(BinaryEncodedString)  -- Output: ""
 <br/>
 ++++
 
-=== BinaryDecode (Encoded: (string | number)) -> string
+=== BinaryDecode
 
 *Purpose:* This function takes in a single parameter Encoded which is either a string or a number. It converts this value to a string, removes any spaces in it, and processes each 8-bit binary sequence. It converts each sequence to a number and then converts this number to its corresponding ASCII character. The resulting string is returned. +
+
+*Syntax:* `BinaryDecode(Encoded: (string | number)) -> string`
 
 .*Parameters:*
 - `Encoded`: The binary string to be decoded.
@@ -1259,9 +1309,11 @@ print(DecodedStr)  -- Output: "Hello! This was a greeting
 <br/>
 ++++
 
-=== HexEncode (Str: string) -> string
+=== HexEncode
 
 *Purpose:* This function takes a string as an input and returns a string of hexadecimal characters representing the input string. If the input string is empty, the function simply returns nil. +
+
+*Syntax:* `HexEncode(Str: string) -> string`
 
 .*Parameters:*
 - `Str`: A string value to be encoded in hexadecimal.
@@ -1280,11 +1332,13 @@ print(StringPlus.HexEncode(""))               -- Output: nil
 <br/>
 ++++
 
-=== HexDecode (HexStr: string) -> string?
+=== HexDecode
 
 *Purpose:* This function takes a single string argument HexStr which represents a string of hexadecimal digits. If HexStr does not contain only hexadecimal digits (i.e. it contains any characters other than 0-9, a-f, and A-F), the function returns nil. Otherwise, it returns a string containing the decoded version of HexStr. +
 
 The decoding is done by replacing each pair of hexadecimal digits with the corresponding ASCII character. For example, the string "41 42 43" (which represents the hexadecimal digits "ABC") would be decoded as the string "ABC". +
+
+*Syntax:* `HexDecode(HexStr: string) -> string?`
 
 .*Parameters:*
 - `HexStr`: The input string containing hexadecimal characters/digits (0-9, a-f, A-F).
