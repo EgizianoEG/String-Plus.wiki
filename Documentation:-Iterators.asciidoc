@@ -1,0 +1,120 @@
+++++
+<div class="Header" align="center"><h1>Iterators</h1></div>
+<div class="Description" align="center">
+    <p>
+        The StringIterators Sub-Library provides a set of functions for iterating through various components of a string.
+		<br/>
+		These functions return an iterator function that can be used to iterate through each character, word, sentence, or line in a string.
+    </p>
+</div>
+<br/>
+++++
+
+== Module Functions:
+
+=== ICharacters
+
+*Purpose:* Returns an iterator function that returns each character in the string `Str` one at a time.
+
+*Syntax:* `ICharacters(Str: string) -> ((string, number) -> (number, string), string, number)`
+
+.*Parameters:*
+- `Str`: The input string.
+
+.*Retruns:*
+- `function`: An iterator function that returns the next character in the string on each call.
+- `number`: The index of the character in the input string.
+- `string`: The character.
+
+*Code Example:*
+```lua
+local Str = "Hello!"
+for Index, Char in Iterators.ICharacters(Str) do
+	print(Index .. (":"), Char)
+end
+
+--[[ Output:
+	1: H
+	2: e
+	3: l
+	4: l
+	5: o
+	6: !
+]]
+```
+
+++++
+<br/>
+++++
+
+=== IWords
+
+*Purpose:* This function returns an iterator function that returns each word in the string Str one at a time. Words are defined as sequences of non-whitespace characters separated by one or more whitespace characters.
+
+*Syntax:* `IWords(Str: string): ((string, number) -> (number, number, string), string, number)`
+
+.*Parameters:*
+- `Str`: The input string.
+
+.*Retruns:*
+- `function`: An iterator function that returns the next word in the string on each call.
+- `number`: The start index of the word in the input string.
+- `number`: The end index of the word in the input string.
+- `string`: The word itself.
+
+*Code Example:*
+```lua
+local Str = "This is a test string."
+for Start, End, Word in Iterators.IWords(Str) do
+	print(string.format("[%d-%d] - \"%s\"", Start, End, Word))
+end
+
+--[[ Output:
+	[1-4] - "This"
+	[6-7] - "is"
+	[9-9] - "a"
+	[11-14] - "test"
+	[16-21] - "string"
+]]
+```
+
+++++
+<br/>
+++++
+
+=== ISentences
+
+*Purpose:* Returns an iterator function that returns each sentence in the string `Str` one at a time. +
+Sentences are defined as sequences of characters separated by one or more sentence-ending punctuation characters (e.g. `.`, `?`, `!`).
+
+*Syntax:* `ISentences(Str: string) -> ((string) -> (number, number, string, string), string, number)`
+
+.*Parameters:*
+- `Str`: The input string.
+
+.*Retruns:*
+- `function`: An iterator function that returns the next sentence in the string on each call.
+- `number`: The start index of the sentence in the input string.
+- `number`: The end index of the sentence in the input string.
+- `string`: The sentence.
+- `string`: The ending punctuation of the sentence (e.g. ., ?, !).
+
+*Code Example:*
+```lua
+local Sentences = {}
+local Str = "This is the first sentence. This is the second sentence! This is the third sentence?"
+
+for Start, End, Sentence, Ending in Iterators.ISentences(Str) do
+	table.insert(Sentences, {Start = Start, End = End, Sentence = Sentence, Ending = Ending})
+end
+
+print(table.unpack(Sentences))
+
+--[[ Output: 
+
+{ Start = 1, End = 26, Sentence = "This is the first sentence", Ending = "." },
+{ Start = 29, End = 55, Sentence = "This is the second sentence", Ending = "!" },
+{ Start = 58, End = 83, Sentence = "This is the third sentence", Ending = "?" }
+
+]]
+```
