@@ -1,0 +1,20 @@
+### Purpose:
+This function takes a string Str as input and returns a new string with the words in the original string reversed in place. The function is designed to handle Unicode strings and uses the utf8 library to iterate through the graphemes (a combination of one or more characters that form a single visual entity) in the input string.
+
+### Syntax:
+`UTF8Reverse(Str: string) -> string`
+
+### Parameters:
+- `Str`: The utf-8 string to reverse its words.
+
+### Returns:
+- `string`: The reversed input string.
+
+### Code Example:
+```lua
+print(UTF8Reverse("Hello, World!"))  -- Output: "World! Hello,"
+print(UTF8Reverse("Ābāc ꜜ"))   -- Output: "ꜜ Ābāc"
+print(UTF8Reverse("🌍🌏🌎"))  -- Output: "🌍🌏🌎"
+print(UTF8Reverse("こんにちは！ 世界。 これはテスト文字列です。"))  -- Putput: "これはテスト文字列です。 世界。 こんにちは！"
+print(UTF8Reverse("す。れべデンタセット れ わせ 世界。 ！はちにんこ"))  -- Output: "す。れべデンタセット れ わせ 世界。 ！はちにんこ"
+```
