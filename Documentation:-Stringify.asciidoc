@@ -1,0 +1,78 @@
+### Purpose:
+**Stringify** is a function that takes a table as an input and returns a string representation of the table in the form of Lua table syntax. It is meant to be used for debugging and logging purposes, as it provides a more readable and intuitive way to visualize the contents of a table compared to the default `tostring` function.
+
+### Syntax:
+`Stringify(Tabel: {[any]: any}, TabSize: number?, IndentionCharacter: string?, Recursive: boolean?, Cache: {[any]: any}?, CIndention: number?) -> string`
+
+### Parameters:
+- `Tabel`: This is the table that will be stringified. It must be the first argument and it is required.
+- `TabSize` (Optional): Specifies the number of spaces that should be used for each level of indentation in the resulting string. The default value is 4.
+- `IndentionCharacter` (Optional): Specifies the character that should be used for indentation. The default value is a space character.
+- `Recursive` (Optional): Specifies whether the function should recursively stringify nested tables. The default value is false.
+- `Cache` (Optional): Used to store references to already processed tables to avoid circular references. It should not be modified by the user.
+- `CIndention` (Optional): Specifies the current level of indentation. It should not be modified by the user.
+
+### Returns:
+- `string`: The input table stringified (Converted to a string).
+
+### Code Example:
+```lua
+local Table = {
+	Name = "John",
+	Age = 30,
+	Hobbies = {"Reading", "Swimming", "Cooking"},
+	Address = {
+		Street = "123 Main Street",
+		City = "New York",
+		State = "NY",
+		Zip = "10001"
+	}
+}
+
+print(Stringify(Table))  -- Recursive is not on!
+
+-- Output:
+--[[
+{
+    ["Address"] = table: 0x8721c752aabb7911,
+    ["Age"] = 30,
+    ["Name"] = "John",
+    ["Hobbies"] = table: 0x497b292a40db2041
+}
+]]
+
+local Table = {
+	["Item 1"] = 123,
+	["Item 2"] = "Hello, world!",
+	["Item 3"] = true,
+	["Item 4"] = {
+		["Subitem 1"] = "Nested value",
+		["Subitem 2"] = false
+	},
+	["Item 5"] = {
+		[1] = "Array item 1",
+		[2] = "Array item 2",
+		[3] = "Array item 3"
+	}
+}
+
+print(Stringify(Table, 4, " ", true))
+
+-- Output:
+--[[
+{
+    ["Item 1"] = 123,
+    ["Item 2"] = "Hello, world!",
+    ["Item 5"] = {
+        [1] = "Array item 1",
+        [2] = "Array item 2",
+        [3] = "Array item 3"
+    },
+    ["Item 4"] = {
+        ["Subitem 2"] = false,
+        ["Subitem 1"] = "Nested value"
+    },
+    ["Item 3"] = true
+}
+]]
+```
