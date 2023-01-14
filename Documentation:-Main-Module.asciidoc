@@ -1264,6 +1264,7 @@ print(right)        -- Output: " are my favorite fruit."
 
 .*Parameters:*
 - `Str`: The string to be encoded.
+- `ByteSeparator` (Optional): A string represents the separator to be used between every Byte of the output binary. Default value is a space.
 
 .*Retruns:*
 - `string`: The binary encoded string, with each character being separated by a space.
@@ -1272,6 +1273,9 @@ print(right)        -- Output: " are my favorite fruit."
 ```lua
 local BinaryEncodedString = StringPlus.BinaryEncode("Hello, World!")
 print(BinaryEncodedString)  -- Output: "01001000 01100101 01101100 01101100 01101111 00101100 00100000 01010111 01101111 01110010 01101100 01100100 00100001"
+
+local BinaryEncodedString = StringPlus.BinaryEncode("Test!", "-")
+print(BinaryEncodedString)  -- Output: "01010100-01100101-01110011-01110100-00100001"
 
 local BinaryEncodedString = StringPlus.BinaryEncode("Hello, 世界!")
 print(BinaryEncodedString)  -- Output: "01001000 01100101 01101100 01101100 01101111 00101100 00100000 11100111 10111010 11100111 11101111 11100111 01100001"
