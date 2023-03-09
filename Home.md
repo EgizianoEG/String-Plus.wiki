@@ -1,4 +1,4 @@
-<div align="center"><img src="https://i.postimg.cc/dFXZ3khn/OutDoc.png" alt="Outdated Documentation max-width="80%" /></div>
+<div align="center"><img src="https://user-images.githubusercontent.com/56704274/224077490-9d935c95-3f96-4e1d-b39a-67a0a2218460.png" alt="Outdated Documentation max-width="80%" /></div>
 <div id="Main" align="center">
     <h1>Introduction</h1>
     <p>StringPlus or String+ is a library that provides a range of useful string manipulation functions that can help you work with strings more efficiently in your Luau projects.</p>
